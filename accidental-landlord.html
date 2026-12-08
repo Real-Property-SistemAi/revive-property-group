@@ -72,8 +72,31 @@
           Renting it out can feel risky when you&rsquo;ve never done it. We&rsquo;ll explain every step in plain English, and you decide how involved you want to be.
         </p>
         <div class="page-hero-cta">
-          <a class="btn btn-primary" href="contact.html?service=Vacancy%20Rescue">Ask us anything, free</a>
+          <a class="btn btn-primary" href="#al-lead-title">Ask us anything, free</a>
           <a class="btn btn-outline" href="tel:+17277551662">Call (727) 755-1662</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUICK LEAD FORM ===================== -->
+    <section class="section" aria-labelledby="al-lead-title" style="padding-top:48px;padding-bottom:48px;">
+      <div class="container">
+        <div class="contact-form-wrap reveal" data-reveal style="max-width:760px;margin:0 auto;">
+          <h2 id="al-lead-title" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:6px;">Get a straight answer, free</h2>
+          <p style="margin-bottom:18px;">Tell us where the property is. We’ll explain your options and what it could rent for.</p>
+          <form class="contact-form quick-lead" action="https://formspree.io/f/xqerojvl" method="POST">
+            <input type="hidden" name="service" value="Accidental Landlord" />
+            <input type="hidden" name="_subject" value="New Accidental Landlord lead" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="field-row">
+              <div class="field"><label for="al-name">Your name</label><input type="text" id="al-name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="al-phone">Phone</label><input type="tel" id="al-phone" name="phone" autocomplete="tel" inputmode="tel" required /></div>
+            </div>
+            <div class="field"><label for="al-addr">Property address</label><input type="text" id="al-addr" name="property_address" autocomplete="street-address" required /></div>
+            <div class="field"><label for="al-email">Email (optional)</label><input type="email" id="al-email" name="email" autocomplete="email" /></div>
+            <button type="submit" class="btn btn-primary">Get my free rent check</button>
+            <p class="form-note" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -118,7 +141,7 @@
         <h2 id="al-cta-title" class="reveal" data-reveal>Not sure yet? Just ask.</h2>
         <p class="reveal" data-reveal>A short, no-pressure conversation with a licensed local pro. Serving all of Pinellas County and Tampa Bay.</p>
         <div class="cta-actions reveal" data-reveal>
-          <a class="btn btn-primary" href="contact.html?service=Vacancy%20Rescue">Ask us anything, free</a>
+          <a class="btn btn-primary" href="#al-lead-title">Ask us anything, free</a>
           <a class="btn btn-outline" href="tel:+17277551662">Call (727) 755-1662</a>
         </div>
       </div>
@@ -203,5 +226,19 @@
 
   <script src="script.js" defer></script>
   <nav class="mobile-callbar" aria-label="Call or text Revive"><a href="tel:+17277551662">Call</a><a href="sms:+17277551662">Text us</a></nav>
+  <script>
+  document.querySelectorAll("form.quick-lead").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = f.querySelector(".form-note");
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      note.textContent = "Sending…"; note.className = "form-note";
+      fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(); f.reset();
+          note.textContent = "Got it! Heath will reach out shortly. Need us now? Call (727) 755-1662."; note.className = "form-note ok"; })
+        .catch(function () { note.textContent = "Something went wrong. Please call or text (727) 755-1662."; note.className = "form-note err"; });
+    });
+  });
+  </script>
 </body>
 </html>
